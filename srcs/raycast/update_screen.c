@@ -125,3 +125,4 @@ int	update_screen(t_game *game)
 	draw(game);
 	return (0);
 }
+

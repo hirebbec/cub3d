@@ -61,23 +61,24 @@ void	ft_raycast(t_game *game, int i)
 	}
 }
 
-int	moves(int kyecode, t_game *game)
+int	moves(int keycode, t_game *game)
 {
-	if (kyecode == 123)
+	if (keycode == 65361) // ←
 		left_turn(game);
-	else if (kyecode == 124)
+	else if (keycode == 65363) // →
 		right_turn(game);
-	else if (kyecode == 13)
+	else if (keycode == 119) // W
 		forward(game);
-	else if (kyecode == 1)
+	else if (keycode == 115) // S
 		back(game);
-	else if (kyecode == 0)
+	else if (keycode == 97) // A
 		left(game);
-	else if (kyecode == 2)
+	else if (keycode == 100) // D
 		right(game);
-	else if (kyecode == 53)
+	else if (keycode == 65307) // ESC
 		exit(0);
-	if (!wall_collion(game, kyecode))
+
+	if (!wall_collion(game, keycode))
 	{
 		init_angels(game);
 		ft_raycast(game, 0);
@@ -92,11 +93,11 @@ void	raycast(t_game *game)
 	&game->data.bits_per_pixel, &game->data.line_length, &game->data.en);
 	init_angels(game);
 	ft_raycast(game, 0);
-	mlx_hook(game->win, 2, 0, moves, game);
-	mlx_hook(game->win, 6, 0, mouse_move, game);
-	mlx_hook(game->win, 4, 0, gun_act, game);
-	mlx_hook(game->win, 5, 0, gun_deact, game);
+	mlx_hook(game->win, 2, 1L << 0, moves, game);          // KeyPress
+	mlx_hook(game->win, 6, 1L << 6, mouse_move, game);     // MouseMove
+	mlx_hook(game->win, 4, 1L << 2, gun_act, game);        // MousePress
+	mlx_hook(game->win, 5, 1L << 3, gun_deact, game);      // MouseRelease
 	mlx_loop_hook(game->mlx, update_screen, game);
-	mlx_hook(game->win, 17, 0, ft_exit, game);
+	mlx_hook(game->win, 17, 0, ft_exit, game);             // Close window
 	mlx_loop(game->mlx);
 }

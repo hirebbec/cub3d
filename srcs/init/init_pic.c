@@ -48,7 +48,7 @@ void	extra_init(t_game *game)
 
 	game->mouse.x = 960;
 	game->mouse.y = 540;
-	mlx_mouse_move(game->win, 960, 540);
+	mlx_mouse_move(game->mlx, game->win, 960, 540);
 	game->gun_img1 = mlx_xpm_file_to_image(game->mlx, \
 	"./pictures/shotgun1.xpm", &i, &i);
 	game->gun_img2 = mlx_xpm_file_to_image(game->mlx, \

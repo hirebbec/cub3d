@@ -17,26 +17,26 @@ void	right_turn(t_game *game)
 	if (game->camera.x <= game->player.x \
 	&& game->camera.y <= game->player.y)
 	{
-		game->camera.x = game->camera.x + 0.003;
-		game->camera.y = game->camera.y - 0.003;
+		game->camera.x = game->camera.x + 0.0005;
+		game->camera.y = game->camera.y - 0.0005;
 	}
 	else if (game->camera.x >= game->player.x \
 	&& game->camera.y <= game->player.y)
 	{
-		game->camera.x = game->camera.x + 0.003;
-		game->camera.y = game->camera.y + 0.003;
+		game->camera.x = game->camera.x + 0.0005;
+		game->camera.y = game->camera.y + 0.0005;
 	}
 	else if (game->camera.x <= game->player.x \
 	&& game->camera.y >= game->player.y)
 	{
-		game->camera.x = game->camera.x - 0.003;
-		game->camera.y = game->camera.y - 0.003;
+		game->camera.x = game->camera.x - 0.0005;
+		game->camera.y = game->camera.y - 0.0005;
 	}
 	else if (game->camera.x >= game->player.x \
 	&& game->camera.y >= game->player.y)
 	{
-		game->camera.x = game->camera.x - 0.003;
-		game->camera.y = game->camera.y + 0.003;
+		game->camera.x = game->camera.x - 0.0005;
+		game->camera.y = game->camera.y + 0.0005;
 	}
 }
 
@@ -45,26 +45,26 @@ void	left_turn(t_game *game)
 	if (game->camera.x <= game->player.x \
 	&& game->camera.y <= game->player.y)
 	{
-		game->camera.x = game->camera.x - 0.003;
-		game->camera.y = game->camera.y + 0.003;
+		game->camera.x = game->camera.x - 0.0005;
+		game->camera.y = game->camera.y + 0.0005;
 	}
 	else if (game->camera.x >= game->player.x \
 	&& game->camera.y <= game->player.y)
 	{
-		game->camera.x = game->camera.x - 0.003;
-		game->camera.y = game->camera.y - 0.003;
+		game->camera.x = game->camera.x - 0.0005;
+		game->camera.y = game->camera.y - 0.0005;
 	}
 	else if (game->camera.x <= game->player.x \
 	&& game->camera.y >= game->player.y)
 	{
-		game->camera.x = game->camera.x + 0.003;
-		game->camera.y = game->camera.y + 0.003;
+		game->camera.x = game->camera.x + 0.0005;
+		game->camera.y = game->camera.y + 0.0005;
 	}
 	else if (game->camera.x >= game->player.x \
 	&& game->camera.y >= game->player.y)
 	{
-		game->camera.x = game->camera.x + 0.003;
-		game->camera.y = game->camera.y - 0.003;
+		game->camera.x = game->camera.x + 0.0005;
+		game->camera.y = game->camera.y - 0.0005;
 	}
 }
 
